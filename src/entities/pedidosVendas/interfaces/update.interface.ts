@@ -1,8 +1,8 @@
-import { IDefaultErrorFieldsResponse } from '../../@shared/interfaces/error.interface'
 import IFretePorConta from '../../@shared/types/frete-por-conta.type'
 import ITipoPessoa from '../../@shared/types/tipoPessoa.type'
 import IUF from '../../@shared/types/uf.type'
 import { IDescontoUnidade } from '../types/desconto-unidade.type'
+import { IReplaceResponse } from './replace.interface'
 
 export interface IUpdateParams {
   /**
@@ -14,15 +14,14 @@ export interface IUpdateParams {
 export interface IUpdateBody {
   numero?: number
   numeroLoja?: string
-  data: string
-  dataSaida: string
-  dataPrevista: string
-  contato: {
+  data?: string
+  dataSaida?: string
+  dataPrevista?: string
+  contato?: {
     id: number
     tipoPessoa?: ITipoPessoa
     numeroDocumento?: string
   }
-  situacao?: { id: number }
   loja?: {
     id: number
     unidadeNegocio?: { id: number }
@@ -36,20 +35,22 @@ export interface IUpdateBody {
     unidade?: IDescontoUnidade
   }
   categoria?: { id: number }
-  notaFiscal?: { id: number }
   tributacao?: {
     totalICMS?: number
     totalIPI?: number
   }
-  itens: {
-    id: number
+  itens?: {
+    /**
+     * ID do item existente. Omitir para incluir um item novo.
+     */
+    id?: number
     codigo?: string
     unidade?: string
-    quantidade: number
+    quantidade?: number
     desconto?: number
-    valor: number
+    valor?: number
     aliquotaIPI?: number
-    descricao: string
+    descricao?: string
     descricaoDetalhada?: string
     produto?: { id: number }
     naturezaOperacao?: { id?: number }
@@ -59,16 +60,19 @@ export interface IUpdateBody {
       valor?: number
     }
   }[]
-  parcelas: {
-    id: number
-    dataVencimento: string
-    valor: number
+  parcelas?: {
+    /**
+     * ID da parcela existente. Omitir para incluir uma parcela nova.
+     */
+    id?: number
+    dataVencimento?: string
+    valor?: number
     observacoes?: string
     /**
      * cAut (ou NSU): código de autorização da operação financeira.
      */
     caut?: string
-    formaPagamento: { id: number }
+    formaPagamento?: { id: number }
   }[]
   transporte?: {
     fretePorConta?: IFretePorConta
@@ -109,13 +113,4 @@ export interface IUpdateBody {
   }
 }
 
-export interface IUpdateResponse {
-  data: {
-    id: number
-    alertas?: IDefaultErrorFieldsResponse[]
-    /**
-     * Objeto de rastreamento. O contrato oficial não declara propriedades.
-     */
-    rastreamento?: Record<string, unknown>
-  }
-}
+export type IUpdateResponse = IReplaceResponse

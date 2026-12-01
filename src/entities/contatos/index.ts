@@ -22,6 +22,11 @@ import {
 import { IFindParams, IFindResponse } from './interfaces/find.interface'
 import { IGetParams, IGetResponse } from './interfaces/get.interface'
 import {
+  IReplaceBody,
+  IReplaceParams,
+  IReplaceResponse
+} from './interfaces/replace.interface'
+import {
   IUpdateBody,
   IUpdateParams,
   IUpdateResponse
@@ -225,18 +230,46 @@ export class Contatos extends Entity {
   }
 
   /**
-   * Altera um contato.
+   * Altera parcialmente um contato.
+   *
+   * Atualização parcial via PATCH. Campos omitidos permanecem inalterados.
+   * Para substituir o recurso completo, use {@link Contatos.replace}.
    *
    * @param {IUpdateParams & IUpdateBody} params Os parâmetros da atualização.
    *
-   * @return {Promise<IUpdateResponse>}
+   * @returns {Promise<IUpdateResponse>}
    * @throws {BlingApiException|BlingInternalException}
    *
-   * @see https://developer.bling.com.br/referencia#/Contatos/put_contatos__idContato_
+   * @see https://developer.bling.com.br/referencia#/Contatos/patch_contatos__idContato_
    */
   public async update(
     params: IUpdateParams & IUpdateBody
   ): Promise<IUpdateResponse> {
+    const { idContato, ...body } = params
+
+    return await this.repository.update({
+      endpoint: 'contatos',
+      id: String(idContato),
+      body
+    })
+  }
+
+  /**
+   * Substitui um contato.
+   *
+   * Substituição completa via PUT. Envie o recurso inteiro.
+   * Para alterar apenas alguns campos, use {@link Contatos.update}.
+   *
+   * @param {IReplaceParams & IReplaceBody} params Os parâmetros da substituição.
+   *
+   * @returns {Promise<IReplaceResponse>} Não há retorno.
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Contatos/put_contatos__idContato_
+   */
+  public async replace(
+    params: IReplaceParams & IReplaceBody
+  ): Promise<IReplaceResponse> {
     const { idContato, ...body } = params
 
     return await this.repository.replace({

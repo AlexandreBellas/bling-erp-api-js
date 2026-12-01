@@ -1,10 +1,13 @@
 import { Chance } from 'chance'
 import { ProdutosFornecedores } from '..'
 import { InMemoryBlingRepository } from '../../../repositories/bling-in-memory.repository'
+import { IReplaceResponse } from '../interfaces/replace.interface'
+import { IUpdateResponse } from '../interfaces/update.interface'
 import createResponse, { createRequestBody } from './create-response'
 import deleteResponse from './delete-response'
 import findResponse from './find-response'
 import getResponse from './get-response'
+import replaceResponse, { replaceRequestBody } from './replace-response'
 import updateResponse, { updateRequestBody } from './update-response'
 
 const chance = Chance()
@@ -82,7 +85,7 @@ describe('Produtos - Fornecedores entity', () => {
   })
 
   it('should update successfully', async () => {
-    const spy = jest.spyOn(repository, 'replace')
+    const spy = jest.spyOn(repository, 'update')
     const idProdutoFornecedor = chance.natural()
     repository.setResponse(updateResponse)
 
@@ -97,5 +100,29 @@ describe('Produtos - Fornecedores entity', () => {
       body: updateRequestBody
     })
     expect(response).toBe(updateResponse)
+
+    const typingResponseTest: IUpdateResponse = updateResponse
+    expect(typingResponseTest).toBe(updateResponse)
+  })
+
+  it('should replace successfully', async () => {
+    const spy = jest.spyOn(repository, 'replace')
+    const idProdutoFornecedor = chance.natural()
+    repository.setResponse(replaceResponse)
+
+    const response = await entity.replace({
+      idProdutoFornecedor,
+      ...replaceRequestBody
+    })
+
+    expect(spy).toHaveBeenCalledWith({
+      endpoint: 'produtos/fornecedores',
+      id: String(idProdutoFornecedor),
+      body: replaceRequestBody
+    })
+    expect(response).toBe(replaceResponse)
+
+    const typingResponseTest: IReplaceResponse = replaceResponse
+    expect(typingResponseTest).toBe(replaceResponse)
   })
 })

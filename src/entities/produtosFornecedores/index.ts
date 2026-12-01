@@ -4,6 +4,11 @@ import { IDeleteParams, IDeleteResponse } from './interfaces/delete.interface'
 import { IFindParams, IFindResponse } from './interfaces/find.interface'
 import { IGetParams, IGetResponse } from './interfaces/get.interface'
 import {
+  IReplaceBody,
+  IReplaceParams,
+  IReplaceResponse
+} from './interfaces/replace.interface'
+import {
   IUpdateBody,
   IUpdateParams,
   IUpdateResponse
@@ -89,18 +94,47 @@ export class ProdutosFornecedores extends Entity {
   }
 
   /**
-   * Altera um produto fornecedor.
+   * Altera parcialmente um produto fornecedor.
+   *
+   * Atualização parcial via PATCH. Somente `descricao`, `codigo`, `precoCusto`,
+   * `precoCompra`, `garantia` e `padrao` podem ser alterados.
+   * Para substituir o recurso completo, use {@link ProdutosFornecedores.replace}.
    *
    * @param {IUpdateParams & IUpdateBody} params Os parâmetros da atualização.
    *
-   * @return {Promise<IUpdateResponse>}
+   * @returns {Promise<IUpdateResponse>}
    * @throws {BlingApiException|BlingInternalException}
    *
-   * @see https://developer.bling.com.br/referencia#/Produtos%20-%20Fornecedores/put_produtos_fornecedores__idProdutoFornecedor_
+   * @see https://developer.bling.com.br/referencia#/Produtos%20-%20Fornecedores/patch_produtos_fornecedores__idProdutoFornecedor_
    */
   public async update(
     params: IUpdateParams & IUpdateBody
   ): Promise<IUpdateResponse> {
+    const { idProdutoFornecedor, ...body } = params
+
+    return await this.repository.update({
+      endpoint: 'produtos/fornecedores',
+      id: String(idProdutoFornecedor),
+      body
+    })
+  }
+
+  /**
+   * Substitui um produto fornecedor.
+   *
+   * Substituição completa via PUT. Envie o recurso inteiro.
+   * Para alterar apenas alguns campos, use {@link ProdutosFornecedores.update}.
+   *
+   * @param {IReplaceParams & IReplaceBody} params Os parâmetros da substituição.
+   *
+   * @returns {Promise<IReplaceResponse>}
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Produtos%20-%20Fornecedores/put_produtos_fornecedores__idProdutoFornecedor_
+   */
+  public async replace(
+    params: IReplaceParams & IReplaceBody
+  ): Promise<IReplaceResponse> {
     const { idProdutoFornecedor, ...body } = params
 
     return await this.repository.replace({
