@@ -7,6 +7,7 @@ import { IFindResponse } from '../interfaces/find.interface'
 import { IGenerateNfceResponse } from '../interfaces/generate-nfce.interface'
 import { IGenerateNfeResponse } from '../interfaces/generate-nfe.interface'
 import { IGetResponse } from '../interfaces/get.interface'
+import { IReplaceResponse } from '../interfaces/replace.interface'
 import { IUpdateResponse } from '../interfaces/update.interface'
 import changeSituationResponse from './change-situation-response'
 import createResponse, { createRequestBody } from './create-response'
@@ -19,6 +20,7 @@ import getResponse from './get-response'
 import postAccountsResponse from './post-accounts-response'
 import postStockResponse from './post-stock-response'
 import postStockToDepositResponse from './post-stock-to-deposit-response'
+import replaceResponse, { replaceRequestBody } from './replace-response'
 import reverseAccountsResponse from './reverse-accounts-response'
 import reverseStockResponse from './reverse-stock-response'
 import updateResponse, { updateRequestBody } from './update-response'
@@ -301,7 +303,7 @@ describe('Pedidos - Vendas entity', () => {
   })
 
   it('should update successfully', async () => {
-    const spy = jest.spyOn(repository, 'replace')
+    const spy = jest.spyOn(repository, 'update')
     const idPedidoVenda = chance.natural()
     repository.setResponse(updateResponse)
 
@@ -319,5 +321,26 @@ describe('Pedidos - Vendas entity', () => {
 
     const typingResponseTest: IUpdateResponse = updateResponse
     expect(typingResponseTest).toBe(updateResponse)
+  })
+
+  it('should replace successfully', async () => {
+    const spy = jest.spyOn(repository, 'replace')
+    const idPedidoVenda = chance.natural()
+    repository.setResponse(replaceResponse)
+
+    const response = await entity.replace({
+      idPedidoVenda,
+      ...replaceRequestBody
+    })
+
+    expect(spy).toHaveBeenCalledWith({
+      endpoint: 'pedidos/vendas',
+      id: String(idPedidoVenda),
+      body: replaceRequestBody
+    })
+    expect(response).toBe(replaceResponse)
+
+    const typingResponseTest: IReplaceResponse = replaceResponse
+    expect(typingResponseTest).toBe(replaceResponse)
   })
 })

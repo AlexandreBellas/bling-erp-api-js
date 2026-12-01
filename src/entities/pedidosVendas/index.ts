@@ -40,6 +40,11 @@ import {
   IReverseStockResponse
 } from './interfaces/reverse-stock.interface'
 import {
+  IReplaceBody,
+  IReplaceParams,
+  IReplaceResponse
+} from './interfaces/replace.interface'
+import {
   IUpdateBody,
   IUpdateParams,
   IUpdateResponse
@@ -320,18 +325,46 @@ export class PedidosVendas extends Entity {
   }
 
   /**
-   * Altera um pedido de venda.
+   * Altera parcialmente um pedido de venda.
+   *
+   * Atualização parcial via PATCH. Campos omitidos permanecem inalterados.
+   * Para substituir o recurso completo, use {@link PedidosVendas.replace}.
    *
    * @param {IUpdateParams & IUpdateBody} params Os parâmetros da atualização.
    *
-   * @return {Promise<IUpdateResponse>}
+   * @returns {Promise<IUpdateResponse>}
    * @throws {BlingApiException|BlingInternalException}
    *
-   * @see https://developer.bling.com.br/referencia#/Pedidos%20-%20Vendas/put_pedidos_vendas__idPedidoVenda_
+   * @see https://developer.bling.com.br/referencia#/Pedidos%20-%20Vendas/patch_pedidos_vendas__idPedidoVenda_
    */
   public async update(
     params: IUpdateParams & IUpdateBody
   ): Promise<IUpdateResponse> {
+    const { idPedidoVenda, ...body } = params
+
+    return await this.repository.update({
+      endpoint: 'pedidos/vendas',
+      id: String(idPedidoVenda),
+      body
+    })
+  }
+
+  /**
+   * Substitui um pedido de venda.
+   *
+   * Substituição completa via PUT. Envie o recurso inteiro.
+   * Para alterar apenas alguns campos, use {@link PedidosVendas.update}.
+   *
+   * @param {IReplaceParams & IReplaceBody} params Os parâmetros da substituição.
+   *
+   * @returns {Promise<IReplaceResponse>}
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Pedidos%20-%20Vendas/put_pedidos_vendas__idPedidoVenda_
+   */
+  public async replace(
+    params: IReplaceParams & IReplaceBody
+  ): Promise<IReplaceResponse> {
     const { idPedidoVenda, ...body } = params
 
     return await this.repository.replace({
