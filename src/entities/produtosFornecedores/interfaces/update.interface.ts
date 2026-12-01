@@ -1,3 +1,5 @@
+import { IReplaceResponse } from './replace.interface'
+
 export interface IUpdateParams {
   /**
    * ID do produto fornecedor
@@ -6,17 +8,12 @@ export interface IUpdateParams {
 }
 
 export interface IUpdateBody {
-  id?: number
   descricao?: string
   codigo?: string
   precoCusto?: number
   precoCompra?: number
-  padrao?: boolean
-  produto?: { id: number }
-  fornecedor?: { id?: number }
   garantia?: number
+  padrao?: boolean
 }
 
-export interface IUpdateResponse {
-  data: { id: number }
-}
+export type IUpdateResponse = IReplaceResponse
