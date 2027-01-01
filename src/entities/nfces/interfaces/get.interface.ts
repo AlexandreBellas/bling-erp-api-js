@@ -32,11 +32,11 @@ export interface IGetParams {
    */
   situacao?: ISituacaoFiltro
   /**
-   * Data incial para filtragem das notas fiscais
+   * Data e hora inicial de emissão. Se omitida com dataEmissaoFinal, usa os últimos 30 dias a partir da data final; se ambas omitidas, últimos 30 dias.
    */
   dataEmissaoInicial?: Date | string
   /**
-   * Data final para filtragem das notas fiscais
+   * Data e hora final de emissão. Intervalo máximo de 365 dias quando dataEmissaoInicial também for informada.
    */
   dataEmissaoFinal?: Date | string
 }

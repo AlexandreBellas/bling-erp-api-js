@@ -40,11 +40,11 @@ export interface IGetParams {
    */
   tipo?: ITipoFiltro
   /**
-   * Data e hora incial de emissão
+   * Data e hora inicial de emissão. Se omitida com dataEmissaoFinal, usa os últimos 30 dias a partir da data final; se ambas omitidas, últimos 30 dias.
    */
   dataEmissaoInicial?: string
   /**
-   * Data e hora final de emissão
+   * Data e hora final de emissão. Intervalo máximo de 365 dias quando dataEmissaoInicial também for informada.
    */
   dataEmissaoFinal?: string
 }
