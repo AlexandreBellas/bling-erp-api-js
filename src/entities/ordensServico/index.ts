@@ -145,7 +145,7 @@ export class OrdensServico extends Entity {
    *
    * @param {IChangeSituationParams} params Os parâmetros da atualização.
    *
-   * @returns {Promise<IChangeSituationResponse>} Não há retorno.
+   * @returns {Promise<IChangeSituationResponse>} `204` sem corpo, ou `200` com `data.alertas` quando uma ação automática falha.
    * @throws {BlingApiException|BlingInternalException}
    *
    * @see https://developer.bling.com.br/referencia#/Ordens%20de%20Servi%C3%A7o/patch_ordens_servico__idOrdemServico__situacoes__idSituacao_
