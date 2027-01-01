@@ -38,6 +38,8 @@ export class Nfces extends Entity {
   /**
    * Obtém notas fiscais de consumidor.
    *
+   * Sem `dataEmissaoInicial` e `dataEmissaoFinal`, a listagem considera somente notas emitidas nos últimos 30 dias.
+   *
    * @param {IGetParams} params Parâmetros da busca.
    *
    * @returns {Promise<IGetResponse>}

@@ -3,7 +3,16 @@ import {
   ICancelBankSlipsBody,
   ICancelBankSlipsResponse
 } from './interfaces/cancel-bank-slips.interface'
+import {
+  ICreateAttachmentsBody,
+  ICreateAttachmentsParams,
+  ICreateAttachmentsResponse
+} from './interfaces/create-attachments.interface'
 import { ICreateBody, ICreateResponse } from './interfaces/create.interface'
+import {
+  IDeleteAttachmentParams,
+  IDeleteAttachmentResponse
+} from './interfaces/delete-attachment.interface'
 import { IDeleteParams, IDeleteResponse } from './interfaces/delete.interface'
 import {
   IDownloadBody,
@@ -11,6 +20,10 @@ import {
   IDownloadResponse
 } from './interfaces/download.interface'
 import { IFindParams, IFindResponse } from './interfaces/find.interface'
+import {
+  IGetAttachmentsParams,
+  IGetAttachmentsResponse
+} from './interfaces/get-attachments.interface'
 import {
   IGetBankSlipsParams,
   IGetBankSlipsResponse
@@ -189,6 +202,70 @@ export class ContasReceber extends Entity {
       endpoint: 'contas/receber',
       id: String(idContaReceber),
       body
+    })
+  }
+
+  /**
+   * Obtém os anexos de uma conta a receber.
+   *
+   * @param {IGetAttachmentsParams} params Parâmetros da busca.
+   *
+   * @returns {Promise<IGetAttachmentsResponse>}
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Contas%20a%20Receber/get_contas_receber__idContaReceber__anexos
+   */
+  public async getAttachments(
+    params: IGetAttachmentsParams
+  ): Promise<IGetAttachmentsResponse> {
+    return await this.repository.show({
+      endpoint: 'contas/receber',
+      id: `${params.idContaReceber}/anexos`
+    })
+  }
+
+  /**
+   * Anexa arquivos a uma conta a receber.
+   *
+   * Envia `multipart/form-data` no campo `arquivos[]`. Até 10 arquivos por requisição, de até 10 MB cada.
+   *
+   * @param {ICreateAttachmentsParams & ICreateAttachmentsBody} params Os parâmetros do anexo.
+   *
+   * @returns {Promise<ICreateAttachmentsResponse>}
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Contas%20a%20Receber/post_contas_receber__idContaReceber__anexos
+   */
+  public async createAttachments(
+    params: ICreateAttachmentsParams & ICreateAttachmentsBody
+  ): Promise<ICreateAttachmentsResponse> {
+    const body = new FormData()
+    for (const arquivo of params.arquivos) {
+      body.append('arquivos[]', arquivo)
+    }
+
+    return await this.repository.store({
+      endpoint: `contas/receber/${params.idContaReceber}/anexos`,
+      body
+    })
+  }
+
+  /**
+   * Remove um anexo de uma conta a receber.
+   *
+   * @param {IDeleteAttachmentParams} params Parâmetros da remoção.
+   *
+   * @returns {Promise<IDeleteAttachmentResponse>} Não há retorno.
+   * @throws {BlingApiException|BlingInternalException}
+   *
+   * @see https://developer.bling.com.br/referencia#/Contas%20a%20Receber/delete_contas_receber__idContaReceber__anexos__idAnexo_
+   */
+  public async deleteAttachment(
+    params: IDeleteAttachmentParams
+  ): Promise<IDeleteAttachmentResponse> {
+    return await this.repository.destroy({
+      endpoint: 'contas/receber',
+      id: `${params.idContaReceber}/anexos/${params.idAnexo}`
     })
   }
 }

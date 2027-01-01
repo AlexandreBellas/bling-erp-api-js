@@ -8,6 +8,8 @@ import { IFindFinalCustomerResponse } from '../interfaces/find-final-customer.in
 import { IFindTypesResponse } from '../interfaces/find-types.interface'
 import { IFindResponse } from '../interfaces/find.interface'
 import { IGetResponse } from '../interfaces/get.interface'
+import { IReplaceResponse } from '../interfaces/replace.interface'
+import { IUpdateResponse } from '../interfaces/update.interface'
 import changeSituationManyResponse, {
   changeSituationManyRequest
 } from './change-situation-many-response'
@@ -21,6 +23,7 @@ import findFinalCustomerResponse from './find-final-customer-response'
 import findResponse from './find-response'
 import findTypesResponse from './find-types-response'
 import getResponse from './get-response'
+import replaceResponse, { replaceRequestBody } from './replace-response'
 import updateResponse, { updateRequestBody } from './update-response'
 
 const chance = Chance()
@@ -231,7 +234,7 @@ describe('Contatos entity', () => {
   })
 
   it('should update successfully', async () => {
-    const spy = jest.spyOn(repository, 'replace')
+    const spy = jest.spyOn(repository, 'update')
     const idContato = chance.natural()
     repository.setResponse(updateResponse)
 
@@ -247,7 +250,28 @@ describe('Contatos entity', () => {
     })
     expect(response).toBe(updateResponse)
 
-    const typingResponseTest: null = updateResponse
+    const typingResponseTest: IUpdateResponse = updateResponse
     expect(typingResponseTest).toBe(updateResponse)
+  })
+
+  it('should replace successfully', async () => {
+    const spy = jest.spyOn(repository, 'replace')
+    const idContato = chance.natural()
+    repository.setResponse(replaceResponse)
+
+    const response = await entity.replace({
+      idContato,
+      ...replaceRequestBody
+    })
+
+    expect(spy).toHaveBeenCalledWith({
+      endpoint: 'contatos',
+      id: String(idContato),
+      body: replaceRequestBody
+    })
+    expect(response).toBe(replaceResponse)
+
+    const typingResponseTest: IReplaceResponse = replaceResponse
+    expect(typingResponseTest).toBe(replaceResponse)
   })
 })

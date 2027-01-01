@@ -9,6 +9,7 @@ import findResponse from './find-response'
 import { ICreateResponse } from '../interfaces/create.interface'
 import createResponse, { createRequestBody } from './create-response'
 import updateResponse, { updateRequestBody } from './update-response'
+import { IChangeSituationResponse } from '../interfaces/change-situation.interface'
 import changeSituationResponse from './change-situation-response'
 
 const chance = Chance()
@@ -143,7 +144,7 @@ describe('OrdensServico entity', () => {
     })
     expect(response).toBe(changeSituationResponse)
 
-    const typingResponseTest: null = changeSituationResponse
+    const typingResponseTest: IChangeSituationResponse = changeSituationResponse
     expect(typingResponseTest).toBe(changeSituationResponse)
   })
 })

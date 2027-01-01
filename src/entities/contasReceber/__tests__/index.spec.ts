@@ -4,10 +4,13 @@ import { InMemoryBlingRepository } from '../../../repositories/bling-in-memory.r
 import cancelBankSlipsResponse, {
   cancelBankSlipRequest
 } from './cancel-bank-slips-response'
+import createAttachmentsResponse from './create-attachments-response'
 import createResponse, { createRequestBody } from './create-response'
+import deleteAttachmentResponse from './delete-attachment-response'
 import deleteResponse from './delete-response'
 import downloadResponse, { downloadRequestBody } from './download-response'
 import findResponse from './find-response'
+import getAttachmentsResponse from './get-attachments-response'
 import getBankSlipsResponse from './get-bank-slips-response'
 import getResponse from './get-response'
 import updateResponse, { updateRequestBody } from './update-response'
@@ -214,5 +217,60 @@ describe('Contas a receber entity', () => {
     expect(response).toBe(updateResponse)
     const typingResponseTest: null = updateResponse
     expect(typingResponseTest).toBe(updateResponse)
+  })
+
+  it('should get attachments successfully', async () => {
+    const spy = jest.spyOn(repository, 'show')
+    const idContaReceber = chance.natural()
+    repository.setResponse(getAttachmentsResponse)
+
+    const response = await entity.getAttachments({ idContaReceber })
+
+    expect(spy).toHaveBeenCalledWith({
+      endpoint: 'contas/receber',
+      id: `${idContaReceber}/anexos`
+    })
+    expect(response).toBe(getAttachmentsResponse)
+  })
+
+  it('should create attachments successfully', async () => {
+    const spy = jest.spyOn(repository, 'store')
+    const idContaReceber = chance.natural()
+    const arquivo = new Blob(['pdf'], { type: 'application/pdf' })
+    repository.setResponse(createAttachmentsResponse)
+
+    const response = await entity.createAttachments({
+      idContaReceber,
+      arquivos: [arquivo]
+    })
+
+    expect(spy).toHaveBeenCalledTimes(1)
+    const options = spy.mock.calls[0]?.[0]
+    expect(options?.endpoint).toBe(`contas/receber/${idContaReceber}/anexos`)
+    expect(options?.body).toBeInstanceOf(FormData)
+    const uploaded = (options?.body as FormData).getAll('arquivos[]')
+    expect(uploaded).toHaveLength(1)
+    expect(uploaded[0]).toBeInstanceOf(Blob)
+    expect((uploaded[0] as Blob).size).toBe(arquivo.size)
+    expect((uploaded[0] as Blob).type).toBe(arquivo.type)
+    expect(response).toBe(createAttachmentsResponse)
+  })
+
+  it('should delete attachment successfully', async () => {
+    const spy = jest.spyOn(repository, 'destroy')
+    const idContaReceber = chance.natural()
+    const idAnexo = chance.natural()
+    repository.setResponse(deleteAttachmentResponse)
+
+    const response = await entity.deleteAttachment({
+      idContaReceber,
+      idAnexo
+    })
+
+    expect(spy).toHaveBeenCalledWith({
+      endpoint: 'contas/receber',
+      id: `${idContaReceber}/anexos/${idAnexo}`
+    })
+    expect(response).toBe(deleteAttachmentResponse)
   })
 })

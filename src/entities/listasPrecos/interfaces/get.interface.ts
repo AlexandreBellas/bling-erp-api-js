@@ -40,6 +40,22 @@ export interface IGetParams {
    * Quantidade de registros que devem ser exibidos por página
    */
   limite?: number
+  /**
+   * `1` Percentual/Valor `2` Período `3` Customizada
+   */
+  tipo?: ITipo
+  /**
+   * `0` Nenhuma `1` Contato `2` Vendedor `3` Forma de pagamento `4` Região `5` Loja
+   */
+  categoria?: ICategoria
+  /**
+   * Início do período de vigência
+   */
+  dataInicio?: Date | string
+  /**
+   * Fim do período de vigência
+   */
+  dataFim?: Date | string
 }
 
 export interface IGetResponse {
